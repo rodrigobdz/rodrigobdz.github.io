@@ -3,8 +3,5 @@
   "editor.formatOnPaste": false,
   "editor.formatOnType": false,
   "editor.tabSize": 2,
-  "files.trimTrailingWhitespace": true,
-  "files.associations": {
-    "script/**": "shellscript"
-  }
+  "files.trimTrailingWhitespace": true
 }
