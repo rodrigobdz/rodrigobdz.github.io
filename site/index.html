@@ -26,12 +26,11 @@
 <style>
   @font-face{font-family:"Figtree";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/figtree-latin.woff2") format("woff2")}
   @font-face{font-family:"Figtree";font-style:italic;font-weight:400 500;font-display:swap;src:url("/fonts/figtree-latin-italic.woff2") format("woff2")}
-  :root{color-scheme:light;--ground:#fafaf9;--ink:#141414;--body:#2e2e2e;--grey:#5f5f5f;--faint:#767676;--rule:#e4e4e0;--rule-dark:#333333;--trace:#7c2233}
+  :root{color-scheme:light;--ground:#fafaf9;--ink:#141414;--body:#2e2e2e;--grey:#5f5f5f;--faint:#6b6b6b;--rule:#e4e4e0;--rule-dark:#333333;--trace:#7c2233}
   *{box-sizing:border-box}
-  html{background:var(--ground) !important;scroll-behavior:smooth;overflow-x:clip}
+  html{background:var(--ground);scroll-behavior:smooth;overflow-x:clip}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{margin:0;background:var(--ground) !important;color:var(--body);font-family:"Figtree","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:20px;line-height:1.55;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  body::before{content:"";position:fixed;inset:0;background:var(--ground);z-index:-1}
+  body{margin:0;background:var(--ground);color:var(--body);font-family:"Figtree","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:20px;line-height:1.55;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   a{color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}
   a:hover{text-decoration:underline;text-decoration-color:var(--trace);text-decoration-thickness:2px;text-underline-offset:4px}
   a:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px;border-radius:3px}
@@ -67,8 +66,11 @@
   .portrait:hover .photo-credit,.portrait:focus-within .photo-credit,.portrait.show-credit .photo-credit{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.photo-credit{transition:none;transform:none}}
   .portrait figcaption{margin-top:14px;font-size:15.5px;color:var(--grey);line-height:1.45}
+  .skip-link{position:absolute;left:16px;top:-100px;z-index:10;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:17px}
+  .skip-link:focus{top:16px}
   .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   main{background:var(--ground)}
+  main:focus{outline:none}
   section{display:grid;grid-template-columns:272px 1fr;gap:56px;padding:104px 0;border-top:1px solid var(--rule);scroll-margin-top:24px;align-items:start}
   .sec-side{position:sticky;top:40px}
   h2{margin:0;color:var(--ink);font-weight:600;font-size:clamp(34px,3.4vw,42px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:normal;word-break:normal}
@@ -133,8 +135,6 @@
   .cv .where{display:block;color:var(--grey);margin-top:2px;font-size:18px}
   .cv .what strong{color:var(--ink);font-weight:600}
   .cv .what a{color:var(--ink);font-weight:600}
-  .cv-download{margin-top:28px}
-  .cv-download .pill{font-size:16.5px;padding:9px 20px}
   .closing{background:#111111;color:#f2f2f0}
   .closing-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:72px;padding:96px 0 72px;align-items:center}
   .closing-drawing{color:#f2f2f0;width:100%;max-width:440px;display:block}
@@ -143,7 +143,7 @@
   .closing .meta{margin:18px 0 0;font-size:18px;color:#b8b8b4;line-height:1.65}
   .profiles{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:32px;font-size:17px}
   .profiles a{color:#f2f2f0;font-weight:600}
-  .closing-foot{border-top:1px solid var(--rule-dark);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;padding-bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:16px;color:#9a9a96}
+  .closing-foot{border-top:1px solid var(--rule-dark);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;padding-bottom:calc(34px + env(safe-area-inset-bottom,0px));font-size:16px;color:#9a9a96}
   .closing-foot a{color:#c9c9c5;font-weight:500}
   @media(max-width:920px){
     .wrap{padding:0 28px}
@@ -181,6 +181,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
     <div class="topbar">
@@ -195,7 +196,7 @@
     <div class="hero-grid" id="top">
       <div>
         <h1>Rodrigo<br />Bermudez<br />Schettino<span class="dot">.</span></h1>
-        <p class="role">Predoctoral Fellow (second-year PhD student) at the <a href="https://www.mpib-berlin.mpg.de/chm">Center for Humans and Machines</a>, <a href="https://www.mpib-berlin.mpg.de/en">Max Planck Institute for Human Development</a>, Berlin.</p>
+        <p class="role">Predoctoral Fellow (PhD student) at the <a href="https://www.mpib-berlin.mpg.de/chm">Center for Humans and Machines</a>, <a href="https://www.mpib-berlin.mpg.de/en">Max Planck Institute for Human Development</a>, Berlin.</p>
         <p class="lead">I study whether conversational AI can meaningfully alleviate loneliness and psychological distress — and I test it rigorously, with randomized controlled trials and behavioural experiments.</p>
         <div class="hero-links">
           <a class="pill pill-primary" href="https://www.linkedin.com/in/rodrigobdz">LinkedIn <span aria-hidden="true">→</span></a>
@@ -211,7 +212,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="wrap">
   <section id="research" aria-labelledby="research-heading">
     <div class="sec-side">
@@ -291,18 +292,18 @@
       <ul class="rows">
         <li class="pub"><span class="year">2026</span><div>
           <p class="venue">The 14th International Conference on Affective Computing and Intelligent Interaction (ACII)</p>
-          <p class="title"><a href="https://arxiv.org/pdf/2609.15472v1">Spook the Machine: Gamified Exploration of Human Imagination of Machine Fear</a></p>
+          <p class="title"><a href="https://arxiv.org/abs/2609.15472">Spook the Machine: Gamified Exploration of Human Imagination of Machine Fear</a></p>
           <p class="authors">L. Brinkmann, H. Yakura, S. Nicoletti, M. Canet Sola, T.&nbsp;F. Eisenmann, A. Dasmeh, O. Sherif, B.&nbsp;I. Supriyatno, P. Gupta, I. Serna, <strong>R. Bermudez Schettino</strong>, and I. Rahwan</p>
-          <div class="pub-links"><a class="chip" href="https://arxiv.org/pdf/2609.15472v1">PDF&nbsp;→</a></div>
+          <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2609.15472">arXiv&nbsp;→</a></div>
         </div></li>
       </ul>
       <h3 class="pub-heading">Preprints</h3>
       <ul class="rows">
         <li class="pub"><span class="year">2025</span><div>
           <p class="venue">arXiv</p>
-          <p class="title"><a href="https://arxiv.org/html/2511.19123v3">Facilitating the Integration of LLMs Into Online Experiments With Simple Chat</a></p>
+          <p class="title"><a href="https://arxiv.org/abs/2511.19123">Facilitating the Integration of LLMs Into Online Experiments With Simple Chat</a></p>
           <p class="authors"><strong>R. Bermudez Schettino</strong>, A. Dasmeh, and L. Brinkmann</p>
-          <div class="pub-links"><a class="chip" href="https://arxiv.org/html/2511.19123v3">arXiv&nbsp;→</a><a class="chip" href="https://simple-chat.chm.mpib-berlin.mpg.de/">Website&nbsp;→</a><a class="chip" href="https://www.mpib-berlin.mpg.de/2382048/Simple-Chat_-Reducing-Technical-Barriers-to-Human_LLM-Experiments">MPIB&nbsp;→</a></div>
+          <div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2511.19123">arXiv&nbsp;→</a><a class="chip" href="https://simple-chat.chm.mpib-berlin.mpg.de/">Website&nbsp;→</a><a class="chip" href="https://www.mpib-berlin.mpg.de/2382048/Simple-Chat_-Reducing-Technical-Barriers-to-Human_LLM-Experiments">MPIB&nbsp;→</a></div>
         </div></li>
       </ul>
     </div>
@@ -320,7 +321,7 @@
     </div>
     <div>
       <ul class="rows news">
-        <li><time datetime="2026-09">Sep 2026</time><span class="what">Our paper <a href="https://arxiv.org/pdf/2609.15472v1">“Spook the Machine”</a> appears in the proceedings of <a href="https://acii-conf.net/2026/">ACII 2026</a> in Puebla, Mexico.</span></li>
+        <li><time datetime="2026-09">Sep 2026</time><span class="what">Our paper <a href="https://arxiv.org/abs/2609.15472">“Spook the Machine”</a> appears in the proceedings of <a href="https://acii-conf.net/2026/">ACII 2026</a> in Puebla, Mexico.</span></li>
         <li><time datetime="2026-09">Sep 2026</time><span class="what">Attended <a href="https://mlss2026.is.tuebingen.mpg.de/">MLSS 2026</a> in Tübingen.</span></li>
         <li><time datetime="2026-08">Aug 2026</time><span class="what">Invited talk at MPI-SWS (<a href="https://www.mpi-sws.org/research-areas/social-and-information-systems/">Social &amp; Information Systems</a>) on evaluating AI companions and loneliness in older adults.</span></li>
         <li><time datetime="2026-07">Jul 2026</time><span class="what">Our paper on hybrid clinician-in-the-loop monitoring for LLM conversational agents was accepted at <a href="https://doi.org/10.1145/3838183"><em>ACM Transactions on Intelligent Systems and Technology</em></a>, as part of the Special Issue on Risks and Unintended Harms of Generative AI Systems.</span></li>
@@ -328,7 +329,7 @@
       <details class="news-more">
         <summary>Earlier news</summary>
         <ul class="rows news">
-        <li><time datetime="2025-11">Nov 2025</time><span class="what"><a href="https://simple-chat.chm.mpib-berlin.mpg.de/">Simple Chat</a>, our open-source tool for running LLM experiments on Qualtrics, oTree, and LimeSurvey, is on <a href="https://arxiv.org/html/2511.19123v3">arXiv</a>.</span></li>
+        <li><time datetime="2025-11">Nov 2025</time><span class="what"><a href="https://simple-chat.chm.mpib-berlin.mpg.de/">Simple Chat</a>, our open-source tool for running LLM experiments on Qualtrics, oTree, and LimeSurvey, is on <a href="https://arxiv.org/abs/2511.19123">arXiv</a>.</span></li>
         <li><time datetime="2025-09">Sep 2025</time><span class="what">Best Poster award at the <a href="https://www.marsilius-kolleg.uni-heidelberg.de/en/study/international-marsilius-academies/ai-and-human-values">International Marsilius Academy on AI and Human Values</a>, Heidelberg.</span></li>
         <li><time datetime="2025-04">Apr 2025</time><span class="what">Started as a Predoctoral Fellow (PhD student) at the <a href="https://www.mpib-berlin.mpg.de/chm">Center for Humans and Machines</a>.</span></li>
         <li><time datetime="2024-12">Dec 2024</time><span class="what">Institute-Wide Award for Exceptional Performance, <a href="https://www.mpib-berlin.mpg.de/en">Max Planck Institute for Human Development</a>.</span></li>
@@ -403,8 +404,8 @@
       <ul class="rows">
         <li><time datetime="2023">2023–2025</time><span class="what"><strong>Head of Research IT</strong><span class="where">Center for Humans and Machines, MPI for Human Development</span></span></li>
         <li><time datetime="2021">2021–2023</time><span class="what"><strong>Principal Software Engineer</strong><span class="where">Scantist, Singapore</span></span></li>
-        <li><time datetime="2019">2019–2021</time><span class="what"><strong>Senior Software Engineer</strong><span class="where">Scantist, Singapore</span></span></li>
         <li><time datetime="2021">2021</time><span class="what"><a href="https://openlab.cern/lightning-talks-bring-cern-openlabs-first-ever-full-online-summer-student-programme-to-a-close/">CERN openlab Summer Student</a><span class="where">Switzerland</span></span></li>
+        <li><time datetime="2019">2019–2021</time><span class="what"><strong>Senior Software Engineer</strong><span class="where">Scantist, Singapore</span></span></li>
       </ul>
       <h3>Teaching &amp; service</h3>
       <ul class="rows">
