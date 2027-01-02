@@ -181,6 +181,10 @@
     .closing .sign{font-size:29px}
     .body-col p{font-size:19.5px}
   }
+  @media(max-width:380px){
+    .topbar nav{gap:8px}
+    .topbar nav a{font-size:14px}
+  }
   @media print{
     .topbar-bar,.hero-links{display:none}
     .closing{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -517,6 +521,7 @@
   function onScroll(){ if (!ticking) { ticking = true; window.requestAnimationFrame(spy); } }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
+  if (newsMore) newsMore.addEventListener("toggle", onScroll);
   spy();
   if (reduced || !("IntersectionObserver" in window)) return;
   var drawings = document.querySelectorAll(".doodle, .closing-drawing");
